@@ -1,0 +1,9 @@
+# Dependencies & Next.js build cache (the published GitHub-Pages build lives at the repo root, see README.md)
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Misc
+*.log
+.DS_Store
