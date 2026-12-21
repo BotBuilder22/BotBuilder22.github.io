@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BotArena – Browser Ready</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --accent: #2563eb; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    main { max-width: 1120px; margin: 16px auto; padding: 0 14px; display: grid; gap: 14px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    canvas { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid var(--border); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+    .ticker { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .codebox { width: 100%; min-height: 58px; font-family: monospace; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>BotArena Browser Edition</strong>
+    <div class="controls">
+      <select id="mapSelect">
+        <option value="islands">Insel-Archipel</option>
+        <option value="continents">Kontinente</option>
+        <option value="pangaea">Küstengefecht</option>
+      </select>
+      <select id="strategySelect">
+        <option value="pirate">Pirat (Bombard + Raid)</option>
+        <option value="turtle">Turtle (Wenn angegriffen -> Def)</option>
+        <option value="blitz">Blitz-Rush (Wenn Gegner nah)</option>
+        <option value="scout">Aufklärer-Flotte</option>
+      </select>
+      <button id="toggleBtn" class="primary">Pause</button>
+      <button id="restartBtn">Neu starten</button>
+      <button id="whiteModeBtn">White-Mode: AN</button>
+      <button id="routesBtn">Routen: AN</button>
+      <button id="debugBtn">Debug: AUS</button>
+    </div>
+  </header>
+  <main>
+    <div class="panel">
+      <canvas id="arena" width="240" height="140"></canvas>
+      <div class="row" style="margin-top:10px;">
+        <div id="status">Tick: 0 · Event: Keines</div>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+    <div class="panel row" style="align-items:flex-start;">
+      <div style="flex:1; min-width:260px;">
+        <div style="font-weight:600; font-size:13px; margin-bottom:6px;">Live-Ticker</div>
+        <div id="ticker" class="ticker"></div>
+      </div>
+      <div style="flex:1; min-width:260px;">
+        <div style="font-weight:600; font-size:13px; margin-bottom:6px;">Blueprint Share-Code (BOT2)</div>
+        <textarea id="shareCode" class="codebox" readonly></textarea>
+      </div>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
